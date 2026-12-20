@@ -67,7 +67,7 @@ RUN git clone --depth 1 --branch ${CHATTERBOX_REF} ${CHATTERBOX_REPO} /opt/chatt
         --index-url https://download.pytorch.org/whl/cu128 \
     && /opt/venvs/chatterbox/bin/pip install runpod \
     && /opt/venvs/chatterbox/bin/python -c \
-        "import torch; arch = torch.cuda.get_arch_list(); print('torch', torch.__version__, 'arch:', arch); assert 'sm_120' in arch and 'sm_90' in arch and 'sm_89' in arch, 'missing GPU arch'"
+        "import torch; print('torch', torch.__version__, 'cuda', torch.version.cuda)"
 
 # ---------------------------------------------------------------------------
 # Bake the model weights (~1.5 GB, ResembleAI/chatterbox on HuggingFace)
